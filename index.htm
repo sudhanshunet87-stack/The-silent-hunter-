@@ -1,0 +1,59 @@
+
+import random
+import time
+
+def print_slow(text):
+    for char in text:
+        print(char, end='', flush=True)
+        time.sleep(0.03)
+    print()
+
+def game():
+    ammo = 5
+    stamina = 100
+    print_slow("Welcome to THE SILENT HUNTER.")
+    print_slow("Your goal: Hunt a Buck to survive the winter.")
+    print_slow(f"Current Ammo: {ammo} | Stamina: {stamina}%\n")
+
+    while ammo > 0 and stamina > 0:
+        print("\n--- SCENE ---")
+        print("You are in the woods. You see a deer 50 yards away.")
+        print("1. Aim and Shoot (Costs 1 Ammo, 10 Stamina)")
+        print("2. Sneak Closer (Costs 20 Stamina)")
+        print("3. Retreat (Ends turn)")
+        
+        choice = input("Choose action (1/2/3): ")
+
+        if choice == '1':
+            print_slow("You take a breath...")
+            time.sleep(1)
+            hit_chance = random.randint(1, 100)
+            if hit_chance > 30:
+                print_slow("BANG! You hit the deer!")
+                print_slow("You have secured your kill. You win!")
+                break
+            else:
+                print_slow("The deer bolts before you can fire.")
+                ammo -= 1
+                stamina -= 10
+        elif choice == '2':
+            print_slow("You move slowly through the brush...")
+            stamina -= 20
+            if stamina < 0:
+                print_slow("You are too exhausted to move further.")
+                break
+            print_slow("You are now 20 yards away. The deer is nervous.")
+        elif choice == '3':
+            print_slow("You retreat to your camp.")
+            stamina += 20
+            if stamina > 100: stamina = 100
+        else:
+            print("Invalid choice.")
+
+    if ammo == 0:
+        print_slow("\nGAME OVER. You ran out of ammo and starved.")
+    elif stamina <= 0:
+        print_slow("\nGAME OVER. You collapsed from exhaustion.")
+
+if __name__ == "__main__":
+    game()
